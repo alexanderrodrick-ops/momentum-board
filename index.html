@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Momentum Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Momentum Board</p>
+          <h1>Plan faster. Ship calmer.</h1>
+          <p class="hero-text">
+            A sleek personal task board that keeps your next moves visible,
+            focused, and saved in your browser.
+          </p>
+          <div class="hero-stats" id="hero-stats">
+            <article>
+              <span id="total-count">0</span>
+              <p>Total tasks</p>
+            </article>
+            <article>
+              <span id="active-count">0</span>
+              <p>In progress</p>
+            </article>
+            <article>
+              <span id="done-count">0</span>
+              <p>Completed</p>
+            </article>
+          </div>
+        </div>
+        <div class="hero-card">
+          <p>Today's focus</p>
+          <strong id="focus-task">Create your first task to get rolling.</strong>
+          <span>Stored locally, so your board is still here when you come back.</span>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel composer">
+          <div class="panel-heading">
+            <h2>Add a task</h2>
+            <p>Capture work without losing the thread.</p>
+          </div>
+
+          <form id="task-form" class="task-form">
+            <label>
+              <span>Task title</span>
+              <input
+                id="title"
+                name="title"
+                type="text"
+                maxlength="80"
+                placeholder="Finish landing page copy"
+                required
+              />
+            </label>
+
+            <label>
+              <span>Details</span>
+              <textarea
+                id="description"
+                name="description"
+                rows="3"
+                maxlength="220"
+                placeholder="Optional notes, links, or next steps"
+              ></textarea>
+            </label>
+
+            <div class="form-row">
+              <label>
+                <span>Status</span>
+                <select id="status" name="status">
+                  <option value="todo">To do</option>
+                  <option value="doing">Doing</option>
+                  <option value="done">Done</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Priority</span>
+                <select id="priority" name="priority">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+            </div>
+
+            <button type="submit" class="primary-button">Add task</button>
+          </form>
+        </section>
+
+        <section class="panel board-panel">
+          <div class="panel-heading board-heading">
+            <div>
+              <h2>Your board</h2>
+              <p>Filter by status and keep your queue under control.</p>
+            </div>
+
+            <div class="filters" role="tablist" aria-label="Task filters">
+              <button class="filter-button is-active" data-filter="all" type="button">
+                All
+              </button>
+              <button class="filter-button" data-filter="todo" type="button">
+                To do
+              </button>
+              <button class="filter-button" data-filter="doing" type="button">
+                Doing
+              </button>
+              <button class="filter-button" data-filter="done" type="button">
+                Done
+              </button>
+            </div>
+          </div>
+
+          <div id="task-list" class="task-list" aria-live="polite"></div>
+          <div id="empty-state" class="empty-state">
+            <h3>No tasks yet</h3>
+            <p>Add your first item to start building momentum.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="task-template">
+      <article class="task-card">
+        <div class="task-meta">
+          <span class="status-pill"></span>
+          <span class="priority-pill"></span>
+        </div>
+        <h3 class="task-title"></h3>
+        <p class="task-description"></p>
+        <div class="task-actions">
+          <button type="button" class="ghost-button cycle-button">Move forward</button>
+          <button type="button" class="ghost-button delete-button">Delete</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
